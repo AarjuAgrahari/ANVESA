@@ -11,17 +11,28 @@ ANVESA is an interactive scientific research and learning platform designed for 
 - **Typography:** Space Grotesk (headings) & Inter (body) via `next/font/google`
 - **Motion & Icons:** Framer Motion & Lucide React
 - **Academic Literature Sources:** OpenAlex API, arXiv API, and Crossref API (server-side via `/api/research/search`, no paid API keys required)
+- **Paper Intelligence (Browser-Side):** `pdfjs-dist` (`public/pdf.worker.min.mjs`) + browser `IndexedDB` persistence (`anvesa_paper_intelligence_db`)
 
 ## Routes
 
-- `/` — Home (hero, universal search redirecting to live `/discover`, PDF upload selector, sample trending research, continue exploring, featured discovery)
-- `/discover` — Live academic research discovery engine querying OpenAlex, arXiv, and Crossref with DOI/arXiv/title deduplication, preprint distinction, filters (source, publication year, sort/relevance, peer-reviewed vs. preprint), and pagination
+- `/` — Home (hero, universal search redirecting to live `/discover`, drag-and-drop PDF upload modal, sample trending research, continue exploring, featured discovery)
+- `/discover` — Live academic research discovery engine querying OpenAlex, arXiv, and Crossref with DOI/arXiv/title deduplication, preprint distinction, filters, and pagination
+- `/paper` — **Paper Intelligence Workspace** (3-panel reader for uploaded PDFs: TOC & extracted sections, page-by-page text, in-document search & match highlighting, equations/figures/tables inspector, and heuristic overview)
 - `/explore` — Interactive research feed & conceptual learning threads
-- `/library` — Guest-first personal library persisting saved live publications, sample papers, and recent searches in browser `localStorage`
+- `/library` — Guest-first personal library managing uploaded PDFs (`IndexedDB`), saved live publications, sample papers, and recent searches (`localStorage`)
 - `/lab` — Scientific laboratory with real-time SVG wave superposition sandbox
 - `/projects` — Research projects workspace preview
 - `/about` — Platform vision, design principles, and open architecture
 - `/api/research/search` — Server-side Route Handler aggregating, normalizing, deduplicating, and caching results from OpenAlex, arXiv, and Crossref
+
+## Paper Intelligence Architecture & Limitations
+
+- **100% Browser-Side Processing:** PDFs (up to `20 MB`) are validated (`%PDF-` signature + size/type) and parsed locally in the browser using `pdfjs-dist`; private manuscripts are never uploaded to external servers.
+- **Storage:** Extracted documents are persisted locally in `IndexedDB` (`anvesa_paper_intelligence_db`). If `IndexedDB` is blocked or full, ANVESA surfaces a warning and falls back gracefully.
+- **Honest Extraction Scope:**
+  - Heuristic section detection, equation candidate extraction, figure/table text references, and overview highlights (`Objective`, `Methodology`, `Findings`, `Limitations`) are rule-based over extracted text—no generative AI is used.
+  - Scanned image-only PDFs without an embedded text layer are detected and clearly reported (OCR is not included in this browser release).
+  - Visual diagrams and raster figures are referenced by text mentions only and are not visually interpreted.
 
 ## Quick Start
 

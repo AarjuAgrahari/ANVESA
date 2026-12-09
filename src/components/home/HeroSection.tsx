@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, Search, Upload } from "lucide-react";
@@ -11,20 +11,11 @@ import { SAMPLE_SEARCH_PROMPTS } from "@/data/sampleResearch";
 import { useGuestSession } from "@/lib/guest-session";
 import { motionTokens } from "@/styles/tokens";
 
-interface SelectedPdfInfo {
-  name: string;
-  size: number;
-  lastModified: number;
-}
-
 export function HeroSection() {
   const router = useRouter();
   const { recordSearchQuery } = useGuestSession();
   const [query, setQuery] = useState("");
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
-  const [selectedPdf, setSelectedPdf] = useState<SelectedPdfInfo | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,34 +36,6 @@ export function HeroSection() {
       return;
     }
     router.push("/discover");
-  }
-
-  function handleUploadButtonClick() {
-    setFileError(null);
-    fileInputRef.current?.click();
-  }
-
-  function handlePdfSelected(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    const isPdf =
-      file.type === "application/pdf" ||
-      file.name.toLowerCase().endsWith(".pdf");
-
-    if (!isPdf) {
-      setFileError("Only PDF manuscripts (.pdf) are supported for paper upload.");
-      return;
-    }
-
-    setFileError(null);
-    setSelectedPdf({
-      name: file.name,
-      size: file.size,
-      lastModified: file.lastModified,
-    });
-    setUploadModalOpen(true);
-    event.target.value = "";
   }
 
   return (
@@ -171,37 +134,18 @@ export function HeroSection() {
           <Button
             variant="secondary"
             size="lg"
-            onClick={handleUploadButtonClick}
+            onClick={() => setUploadModalOpen(true)}
             className="w-full sm:w-auto"
           >
             <Upload className="h-4 w-4 text-[#A78BFA]" aria-hidden="true" />
             Upload a Paper
           </Button>
-
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".pdf,application/pdf"
-            onChange={handlePdfSelected}
-            className="sr-only"
-            aria-label="Upload a PDF research paper"
-          />
         </div>
-
-        {fileError ? (
-          <p role="alert" className="mt-3 text-xs font-medium text-[#E8C98A]">
-            {fileError}
-          </p>
-        ) : null}
       </motion.div>
 
       <PaperUploadModal
         open={uploadModalOpen}
-        onClose={() => {
-          setUploadModalOpen(false);
-          setSelectedPdf(null);
-        }}
-        initialFile={selectedPdf}
+        onClose={() => setUploadModalOpen(false)}
       />
     </section>
   );
