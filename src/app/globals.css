@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #0b1020;
+  --bg-secondary: #111a2e;
+  --bg-card: #17243a;
+  --bg-elevated: #1c2b45;
+  --accent-primary: #55d6be;
+  --accent-secondary: #a78bfa;
+  --accent-highlight: #70bfff;
+  --accent-premium: #e8c98a;
+  --text-primary: #f3f5fa;
+  --text-secondary: #a5b1c5;
+  --text-muted: #7b89a3;
+  --border-subtle: #28364d;
+  --border-strong: #384a69;
+}
+
+@theme inline {
+  --color-cosmos-main: var(--bg-main);
+  --color-cosmos-secondary: var(--bg-secondary);
+  --color-cosmos-card: var(--bg-card);
+  --color-cosmos-elevated: var(--bg-elevated);
+  --color-aurora-turquoise: var(--accent-primary);
+  --color-aurora-lavender: var(--accent-secondary);
+  --color-aurora-highlight: var(--accent-highlight);
+  --color-aurora-gold: var(--accent-premium);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-cosmos-border: var(--border-subtle);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: rgba(85, 214, 190, 0.24);
+  color: #f3f5fa;
+}
+
+/* Subtle coordinate grid backdrop for scientific workspace texture */
+.cosmos-grid {
+  background-image:
+    linear-gradient(to right, rgba(40, 54, 77, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 54, 77, 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
